@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawCare - Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #4e89ae;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #43658b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background: #f8c291;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #f19066;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #43658b;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #f8c291;
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #4e89ae 0%, #43658b 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #f8c291;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #f8c291;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f8c291;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            background: #f5f7fa;
+        }
+        
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .breadcrumb-content a {
+            color: #4e89ae;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-content span {
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        /* Services Tabs */
+        .services-tabs {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab-btn {
+            padding: 20px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .tab-btn.active {
+            color: #43658b;
+            border-bottom: 3px solid #43658b;
+        }
+        
+        .tab-btn:hover {
+            background: #f9f9f9;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Grooming Services */
+        .grooming-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .grooming-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .grooming-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .grooming-card h3 {
+            color: #43658b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .grooming-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .grooming-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4e89ae;
+            margin-bottom: 20px;
+        }
+        
+        /* Booking Form */
+        .booking-form {
+            background: #f5f7fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #43658b;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Pet Toys Shop */
+        .toys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .toy-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .toy-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .toy-img {
+            height: 200px;
+            background-color: #f5f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4e89ae;
+            font-size: 3rem;
+        }
+        
+        .toy-content {
+            padding: 20px;
+        }
+        
+        .toy-content h3 {
+            color: #43658b;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .toy-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .toy-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4e89ae;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            margin: 0 10px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Cart */
+        .cart-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 50px;
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #4e89ae;
+        }
+        
+        .cart-item-details h4 {
+            color: #43658b;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: #4e89ae;
+        }
+        
+        .cart-item-remove {
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #43658b;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d4059;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #f8c291;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #f8c291;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #f8c291;
+            color: #333;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .tabs-header {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>PawCare</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#" class="active">Services</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="#">Services</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Choose between our premium grooming services or shop for fun toys for your furry friends</p>
+            </div>
+
+            <!-- Services Tabs -->
+            <div class="services-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="grooming">Grooming Services</button>
+                    <button class="tab-btn" data-tab="toys">Pet Toys Shop</button>
+                </div>
+
+                <!-- Grooming Tab -->
+                <div class="tab-content active" id="grooming">
+                    <h3>Professional Pet Grooming</h3>
+                    <p>Our expert groomers provide top-quality services to keep your pets looking and feeling their best. All grooming packages include a complimentary nail trim and ear cleaning.</p>
+                    
+                    <div class="grooming-options">
+                        <div class="grooming-card">
+                            <h3>Basic Grooming</h3>
+                            <p>Bath, brush, haircut, nail trimming, and ear cleaning. Perfect for regular maintenance.</p>
+                            <div class="grooming-price">$35 - $50</div>
+                            <a href="#" class="btn">Book Now</a>
+                        </div>
+                        <div class="grooming-card">
+                            <h3>Deluxe Spa Package</h3>
+                            <p>Everything in Basic plus teeth brushing, paw massage, and blueberry facial treatment.</p>
+                            <div class="grooming-price">$55 - $75</div>
+                            <a href="#" class="btn">Book Now</a>
+                        </div>
+                        <div class="grooming-card">
+                            <h3>Premium Full Service</h3>
+                            <p>Our most comprehensive package includes deluxe services plus flea treatment and moisturizing treatment.</p>
+                            <div class="grooming-price">$75 - $100</div>
+                            <a href="#" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="booking-form">
+                        <h3>Book a Grooming Appointment</h3>
+                        <form id="grooming-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pet-name">Pet's Name</label>
+                                    <input type="text" id="pet-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pet-type">Pet Type</label>
+                                    <select id="pet-type" required>
+                                        <option value="">Select Pet Type</option>
+                                        <option value="dog">Dog</option>
+                                        <option value="cat">Cat</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="breed">Breed</label>
+                                    <input type="text" id="breed" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (lbs)</label>
+                                    <input type="number" id="weight" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="service">Service Package</label>
+                                    <select id="service" required>
+                                        <option value="">Select Service</option>
+                                        <option value="basic">Basic Grooming ($35-50)</option>
+                                        <option value="deluxe">Deluxe Spa Package ($55-75)</option>
+                                        <option value="premium">Premium Full Service ($75-100)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date">Preferred Date</label>
+                                    <input type="date" id="date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Special Instructions (optional)</label>
+                                <textarea id="notes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Toys Tab -->
+                <div class="tab-content" id="toys">
+                    <h3>Pet Toys & Accessories</h3>
+                    <p>Explore our collection of fun and engaging toys for your pets. All toys are made from pet-safe materials and designed for maximum enjoyment.</p>
+                    
+                    <div class="toys-grid">
+                        <div class="toy-card">
+                            <div class="toy-img">
+                                <i class="fas fa-bone"></i>
+                            </div>
+                            <div class="toy-content">
+                                <h3>Chew Bone</h3>
+                                <p>Durable rubber bone perfect for teething puppies and chew-happy dogs.</p>
+                                <div class="toy-price">$12.99</div>
+                                <div class="add-to-cart">
+                                    <div class="quantity">
+                                        <button class="quantity-btn minus">-</button>
+                                        <input type="text" class="quantity-input" value="1" min="1">
+                                        <button class="quantity-btn plus">+</button>
+                                    </div>
+                                    <button class="btn add-to-cart-btn">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="toy-card">
+                            <div class="toy-img">
+                                <i class="fas fa-ring"></i>
+                            </div>
+                            <div class="toy-content">
+                                <h3>Interactive Ring</h3>
+                                <p>Colorful ring toy that can be thrown or used for tug-of-war games.</p>
+                                <div class="toy-price">$9.99</div>
+                                <div class="add-to-cart">
+                                    <div class="quantity">
+                                        <button class="quantity-btn minus">-</button>
+                                        <input type="text" class="quantity-input" value="1" min="1">
+                                        <button class="quantity-btn plus">+</button>
+                                    </div>
+                                    <button class="btn add-to-cart-btn">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="toy-card">
+                            <div class="toy-img">
+                                <i class="fas fa-cat"></i>
+                            </div>
+                            <div class="toy-content">
+                                <h3>Feather Teaser</h3>
+                                <p>Interactive wand toy with feathers that cats love to chase and pounce on.</p>
+                                <div class="toy-price">$7.99</div>
+                                <div class="add-to-cart">
+                                    <div class="quantity">
+                                        <button class="quantity-btn minus">-</button>
+                                        <input type="text" class="quantity-input" value="1" min="1">
+                                        <button class="quantity-btn plus">+</button>
+                                    </div>
+                                    <button class="btn add-to-cart-btn">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="toy-card">
+                            <div class="toy-img">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <div class="toy-content">
+                                <h3>Puzzle Feeder</h3>
+                                <p>Mental stimulation toy that dispenses treats as your pet plays with it.</p>
+                                <div class="toy-price">$18.99</div>
+                                <div class="add-to-cart">
+                                    <div class="quantity">
+                                        <button class="quantity-btn minus">-</button>
+                                        <input type="text" class="quantity-input" value="1" min="1">
+                                        <button class="quantity-btn plus">+</button>
+                                    </div>
+                                    <button class="btn add-to-cart-btn">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shopping Cart -->
+                    <div class="cart-section">
+                        <h3>Your Shopping Cart</h3>
+                        <div class="cart-items">
+                            <!-- Cart items will be added here dynamically -->
+                            <p class="empty-cart-message">Your cart is empty. Add some toys!</p>
+                        </div>
+                        <div class="cart-total">
+                            Total: $<span id="cart-total-amount">0.00</span>
+                        </div>
+                        <button class="btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PawCare</h3>
+                    <p>Providing premium pet care services and products for your beloved companions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Pet Care Ave, New York, NY</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@pawcare.com</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Business Hours</h3>
+                    <p>Monday-Friday: 9am - 7pm</p>
+                    <p>Saturday: 10am - 5pm</p>
+                    <p>Sunday: 11am - 4pm</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PawCare Pet Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Quantity buttons functionality
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+                    
+                    if (this.classList.contains('minus')) {
+                        if (value > 1) {
+                            input.value = value - 1;
+                        }
+                    } else if (this.classList.contains('plus')) {
+                        input.value = value + 1;
+                    }
+                });
+            });
+            
+            // Add to cart functionality
+            const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+            const cartItems = document.querySelector('.cart-items');
+            const emptyCartMessage = document.querySelector('.empty-cart-message');
+            const cartTotalAmount = document.getElementById('cart-total-amount');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            let cartTotal = 0;
+            
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const toyCard = this.closest('.toy-card');
+                    const toyName = toyCard.querySelector('h3').textContent;
+                    const toyPrice = parseFloat(toyCard.querySelector('.toy-price').textContent.replace('$', ''));
+                    const quantity = parseInt(toyCard.querySelector('.quantity-input').value);
+                    
+                    // Remove empty cart message if it exists
+                    if (emptyCartMessage) {
+                        emptyCartMessage.remove();
+                    }
+                    
+                    // Check if item already exists in cart
+                    const existingItem = Array.from(cartItems.querySelectorAll('.cart-item')).find(item => {
+                        return item.querySelector('h4').textContent === toyName;
+                    });
+                    
+                    if (existingItem) {
+                        // Update quantity and price
+                        const quantityElem = existingItem.querySelector('.cart-item-quantity');
+                        const priceElem = existingItem.querySelector('.cart-item-price');
+                        const currentQuantity = parseInt(quantityElem.textContent);
+                        const newQuantity = currentQuantity + quantity;
+                        quantityElem.textContent = newQuantity;
+                        priceElem.textContent = `$${(toyPrice * newQuantity).toFixed(2)}`;
+                    } else {
+                        // Create new cart item
+                        const cartItem = document.createElement('div');
+                        cartItem.classList.add('cart-item');
+                        cartItem.innerHTML = `
+                            <div class="cart-item-info">
+                                <div class="cart-item-img">
+                                    <i class="fas fa-bone"></i>
+                                </div>
+                                <div class="cart-item-details">
+                                    <h4>${toyName}</h4>
+                                    <div class="cart-item-price">$${(toyPrice * quantity).toFixed(2)}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="cart-item-quantity">${quantity}</span> x $${toyPrice.toFixed(2)}
+                                <button class="cart-item-remove"><i class="fas fa-times"></i></button>
+                            </div>
+                        `;
+                        cartItems.appendChild(cartItem);
+                        
+                        // Add remove functionality
+                        const removeBtn = cartItem.querySelector('.cart-item-remove');
+                        removeBtn.addEventListener('click', function() {
+                            const itemTotal = parseFloat(cartItem.querySelector('.cart-item-price').textContent.replace('$', ''));
+                            cartTotal -= itemTotal;
+                            cartTotalAmount.textContent = cartTotal.toFixed(2);
+                            cartItem.remove();
+                            
+                            if (cartItems.children.length === 0) {
+                                const emptyMsg = document.createElement('p');
+                                emptyMsg.classList.add('empty-cart-message');
+                                emptyMsg.textContent = 'Your cart is empty. Add some toys!';
+                                cartItems.appendChild(emptyMsg);
+                                checkoutBtn.disabled = true;
+                            }
+                        });
+                    }
+                    
+                    // Update total
+                    cartTotal += toyPrice * quantity;
+                    cartTotalAmount.textContent = cartTotal.toFixed(2);
+                    checkoutBtn.disabled = false;
+                    
+                    // Reset quantity input
+                    toyCard.querySelector('.quantity-input').value = 1;
+                    
+                    // Show confirmation
+                    alert(`${quantity} ${toyName}(s) added to cart!`);
+                });
+            });
+            
+            // Grooming form submission
+            const groomingForm = document.getElementById('grooming-form');
+            if (groomingForm) {
+                groomingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for booking a grooming appointment! We will confirm your appointment via email shortly.');
+                    this.reset();
+                });
+            }
+            
+            // Checkout button
+            checkoutBtn.addEventListener('click', function() {
+                alert('Proceeding to checkout! This would typically redirect to a payment page.');
+            });
+        });
+    </script>
+</body>
+</html>
